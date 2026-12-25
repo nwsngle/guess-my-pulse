@@ -29,7 +29,7 @@ final class SessionTests: XCTestCase {
         controller.onAttemptFinished = { [unowned self] in summaries.append($0) }
     }
 
-    private func startMeasuring() { controller.start(); camera.onFlashOn?() }
+    private func beginSession() { controller.start(); camera.onFlashOn?() }
     private func feed(_ samples: [FrameSample]) {
         for s in samples { clock = s.time; camera.onFrame?(s); controller.tick() }
     }
@@ -39,7 +39,7 @@ final class SessionTests: XCTestCase {
     }
 
     func testSuccessfulSessionCleansUpAndReports() {
-        startMeasuring()
+        beginSession()
         XCTAssertTrue(screen.isIdleTimerDisabled)
         feed(SyntheticPulse(bpm: 72, noise: 0.0003).samples(seconds: 40, startAt: 0.1))
         guard case .result(let r) = controller.state else { return XCTFail("\(controller.state)") }
@@ -54,7 +54,7 @@ final class SessionTests: XCTestCase {
         controller.start(); controller.cancel()
         XCTAssertEqual(controller.state, .ready); assertCleanedUp()
         for seconds in [0.1, 1.0, 12.0] {
-            startMeasuring()
+            beginSession()
             let t0 = clock
             feed(SyntheticPulse(bpm: 72).samples(seconds: seconds, startAt: t0 + 0.05))
             controller.cancel()
@@ -65,10 +65,10 @@ final class SessionTests: XCTestCase {
 
     func testEveryStopReasonCleansUp() {
         for reason in [StopReason.interrupted, .overheated, .cameraError, .flashUnavailable, .cameraUnavailable] {
-            startMeasuring()
+            beginSession()
             controller.stop(reason)
             XCTAssertEqual(controller.state, .noResult(reason)); assertCleanedUp()
-            startMeasuring()
+            beginSession()
             camera.onFailure?(reason)
             XCTAssertEqual(controller.state, .noResult(reason)); assertCleanedUp()
         }
@@ -76,14 +76,14 @@ final class SessionTests: XCTestCase {
     }
 
     func testFlashLimitWithoutAnyFrames() {
-        startMeasuring()
+        beginSession()
         clock = 44.9; controller.tick(); XCTAssertTrue(controller.isRunning)
         clock = 45; controller.tick()
         XCTAssertEqual(controller.state, .noResult(.timedOut)); assertCleanedUp()
     }
 
     func testFlashLimitIncludesWaitingAndRetries() {
-        startMeasuring()
+        beginSession()
         let room = (0..<600).map { SyntheticPulse.frame(Double($0) / 30, red: 120, green: 115, blue: 105) }
         feed(room)
         feed(SyntheticPulse(bpm: 72).samples(seconds: 40, startAt: 20))
@@ -94,11 +94,11 @@ final class SessionTests: XCTestCase {
     }
 
     func testLateFramesOfOldSessionAreIgnored() {
-        startMeasuring()
+        beginSession()
         let oldFrames = camera.onFrame!, oldFailure = camera.onFailure!, oldFlash = camera.onFlashOn!
         feed(SyntheticPulse(bpm: 150).samples(seconds: 29, startAt: 0.1))
         controller.cancel()
-        startMeasuring()
+        beginSession()
         let before = controller.state
         for s in SyntheticPulse(bpm: 150).samples(seconds: 40, startAt: 0.1) where s.time > 29 { oldFrames(s) }
         oldFailure(.cameraError); clock += 5; oldFlash()
@@ -110,7 +110,7 @@ final class SessionTests: XCTestCase {
     }
 
     func testNewAttemptClearsOldResult() {
-        startMeasuring()
+        beginSession()
         feed(SyntheticPulse(bpm: 72).samples(seconds: 40, startAt: 0.1))
         guard case .result = controller.state else { return XCTFail() }
         controller.start()
@@ -119,7 +119,7 @@ final class SessionTests: XCTestCase {
     }
 
     func testStoppedSessionDoesNotRestartByItself() {
-        startMeasuring()
+        beginSession()
         controller.stop(.interrupted)
         clock = 10; controller.tick(); controller.stop(.interrupted)
         XCTAssertEqual(camera.starts, 1); XCTAssertEqual(summaries.count, 1)
@@ -127,7 +127,7 @@ final class SessionTests: XCTestCase {
 
     func testScreenSleepSettingIsRestoredNotOverwritten() {
         screen.isIdleTimerDisabled = true
-        startMeasuring(); controller.cancel()
+        beginSession(); controller.cancel()
         XCTAssertTrue(screen.isIdleTimerDisabled)
     }
 
@@ -149,7 +149,7 @@ final class SessionTests: XCTestCase {
     func testLooksForTheCoveredLens() {
         camera.availableLenses = [.wide, .telephoto, .ultraWide]
         controller.lensOrder = [.telephoto, .wide, .ultraWide]
-        startMeasuring()
+        beginSession()
         XCTAssertEqual(controller.currentLens, .telephoto)
         func room(_ from: Double, _ to: Double, _ lens: Lens) -> [FrameSample] {
             (Int(from * 30)..<Int(to * 30)).map { SyntheticPulse.frame(Double($0) / 30, red: 120, green: 115, blue: 105, lens: lens) }
@@ -161,7 +161,7 @@ final class SessionTests: XCTestCase {
         guard case .result = controller.state else { return XCTFail("\(controller.state)") }
         controller.start()
         XCTAssertEqual(controller.currentLens, .wide, "the working lens is tried first next time")
-        controller.cancel(); controller.fixedLens = .ultraWide; startMeasuring()
+        controller.cancel(); controller.fixedLens = .ultraWide; beginSession()
         XCTAssertEqual(controller.currentLens, .ultraWide)
         clock += 10; controller.tick(); XCTAssertEqual(camera.switches.count, 1)
     }
