@@ -1,0 +1,369 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06412F4B4B8F1A57E2D52E5E /* DebugTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E08BA1AFB6F445842144FFA /* DebugTools.swift */; };
+		1110439D3310CE0E3C2B2399 /* PulseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABAACE8AD7C2C67166356F17 /* PulseView.swift */; };
+		2270791EBF646D6685624D1C /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E5551FBAC1BA0F4950DD68C /* CameraService.swift */; };
+		525EF4EF86A01E2F3AF92D33 /* GuessMyPulseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D937CCAFB224B1DFE48CED /* GuessMyPulseApp.swift */; };
+		60FC9BCED95902861B646902 /* PulseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2C8E013EF31B90FAFC1BEB55 /* PulseCore */; };
+		A33C517F63098D630ABB3EF9 /* PulseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FBEEF7FD4B6A75E4FF54774 /* PulseViewModel.swift */; };
+		C576E860F2AC30BDDDABFF8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD60250A69F32661A38976BE /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		311D5A12C8EFF53BF16A036F /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		384E34C190AC5D2B80B16E97 /* PulseCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PulseCore; path = PulseCore; sourceTree = SOURCE_ROOT; };
+		3E5551FBAC1BA0F4950DD68C /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
+		7E08BA1AFB6F445842144FFA /* DebugTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugTools.swift; sourceTree = "<group>"; };
+		8FBEEF7FD4B6A75E4FF54774 /* PulseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseViewModel.swift; sourceTree = "<group>"; };
+		ABAACE8AD7C2C67166356F17 /* PulseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseView.swift; sourceTree = "<group>"; };
+		BCD41C4869FB0BF8630852A3 /* GuessMyPulse.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GuessMyPulse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD60250A69F32661A38976BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F4D937CCAFB224B1DFE48CED /* GuessMyPulseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuessMyPulseApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1B16EB522DE2BE4551981E26 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60FC9BCED95902861B646902 /* PulseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E2DC3838A91E11D769B6781 = {
+			isa = PBXGroup;
+			children = (
+				44354968ED292B5383E2E483 /* App */,
+				D8F8297DA163D61AC9F47A04 /* Packages */,
+				C5D6949EAD423B6B37E973FA /* work */,
+				75972F41B96C4CE45F5730EC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		44354968ED292B5383E2E483 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DD60250A69F32661A38976BE /* Assets.xcassets */,
+				3E5551FBAC1BA0F4950DD68C /* CameraService.swift */,
+				7E08BA1AFB6F445842144FFA /* DebugTools.swift */,
+				F4D937CCAFB224B1DFE48CED /* GuessMyPulseApp.swift */,
+				ABAACE8AD7C2C67166356F17 /* PulseView.swift */,
+				8FBEEF7FD4B6A75E4FF54774 /* PulseViewModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		75972F41B96C4CE45F5730EC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BCD41C4869FB0BF8630852A3 /* GuessMyPulse.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D6949EAD423B6B37E973FA /* work */ = {
+			isa = PBXGroup;
+			children = (
+				311D5A12C8EFF53BF16A036F /* App.xcconfig */,
+			);
+			name = work;
+			path = .;
+			sourceTree = "<group>";
+		};
+		D8F8297DA163D61AC9F47A04 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				384E34C190AC5D2B80B16E97 /* PulseCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D6178F80168F7086C6BBEADF /* GuessMyPulse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF32994B2BC701578D74D634 /* Build configuration list for PBXNativeTarget "GuessMyPulse" */;
+			buildPhases = (
+				B63768529B35263E9B52D889 /* Sources */,
+				F0F50A0D4FFB83087D927E2D /* Resources */,
+				1B16EB522DE2BE4551981E26 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GuessMyPulse;
+			packageProductDependencies = (
+				2C8E013EF31B90FAFC1BEB55 /* PulseCore */,
+			);
+			productName = GuessMyPulse;
+			productReference = BCD41C4869FB0BF8630852A3 /* GuessMyPulse.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B0496A3E614B90F1E21F1BC0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 9E096D27D9F0EB283FD5AF55 /* Build configuration list for PBXProject "GuessMyPulse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3E2DC3838A91E11D769B6781;
+			packageReferences = (
+				C78AC358C9D9ACAACD94674B /* XCLocalSwiftPackageReference "PulseCore" */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D6178F80168F7086C6BBEADF /* GuessMyPulse */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F0F50A0D4FFB83087D927E2D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C576E860F2AC30BDDDABFF8C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B63768529B35263E9B52D889 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2270791EBF646D6685624D1C /* CameraService.swift in Sources */,
+				06412F4B4B8F1A57E2D52E5E /* DebugTools.swift in Sources */,
+				525EF4EF86A01E2F3AF92D33 /* GuessMyPulseApp.swift in Sources */,
+				1110439D3310CE0E3C2B2399 /* PulseView.swift in Sources */,
+				A33C517F63098D630ABB3EF9 /* PulseViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2DA615B398039B005AAB55B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.guessmypulse.prototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		342F0EF18AB87768F92F41D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 311D5A12C8EFF53BF16A036F /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A1536987FD4369CAD46554C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.guessmypulse.prototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6051FCE200AEA847CC91083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 311D5A12C8EFF53BF16A036F /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9E096D27D9F0EB283FD5AF55 /* Build configuration list for PBXProject "GuessMyPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				342F0EF18AB87768F92F41D8 /* Debug */,
+				A6051FCE200AEA847CC91083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FF32994B2BC701578D74D634 /* Build configuration list for PBXNativeTarget "GuessMyPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1536987FD4369CAD46554C5 /* Debug */,
+				2DA615B398039B005AAB55B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C78AC358C9D9ACAACD94674B /* XCLocalSwiftPackageReference "PulseCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PulseCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2C8E013EF31B90FAFC1BEB55 /* PulseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PulseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B0496A3E614B90F1E21F1BC0 /* Project object */;
+}

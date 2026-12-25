@@ -1,0 +1,47 @@
+# Source of GuessMyPulse.xcodeproj. Regenerate with `xcodegen` after adding files.
+name: GuessMyPulse
+options:
+  bundleIdPrefix: com.guessmypulse
+  deploymentTarget:
+    iOS: "16.0"
+configFiles:
+  Debug: App.xcconfig
+  Release: App.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  PulseCore:
+    path: PulseCore
+targets:
+  GuessMyPulse:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: PulseCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.guessmypulse.prototype
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSCameraUsageDescription: The camera measures light changes in your fingertip to estimate your pulse. Images are never saved.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+schemes:
+  GuessMyPulse:
+    build:
+      targets:
+        GuessMyPulse: all
+    run:
+      config: Debug

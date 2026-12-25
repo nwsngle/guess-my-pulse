@@ -1,0 +1,53 @@
+name: Build iPhone app
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Tests with artificial signals
+        run: swift test --package-path PulseCore -Xswiftc -O
+
+      # Debug build so the test panel is included, compiled with optimisation so
+      # every camera frame can be handled in time. Not signed: Sideloadly signs it.
+      - name: Build for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project GuessMyPulse.xcodeproj -scheme GuessMyPulse -configuration Debug \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            SWIFT_OPTIMIZATION_LEVEL=-O ENABLE_DEBUG_DYLIB=NO \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || { tail -60 build.log; exit 1; }
+
+      - name: Check that the release version also compiles
+        run: |
+          xcodebuild build -quiet \
+            -project GuessMyPulse.xcodeproj -scheme GuessMyPulse -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build-release \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Pack the IPA
+        run: |
+          APP=build/Build/Products/Debug-iphoneos/GuessMyPulse.app
+          test -f "$APP/GuessMyPulse"
+          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$APP/Info.plist"
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry GuessMyPulse.ipa Payload
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: GuessMyPulse-ipa
+          path: GuessMyPulse.ipa
+          if-no-files-found: error
+          retention-days: 14
